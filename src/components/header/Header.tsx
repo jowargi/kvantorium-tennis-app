@@ -1,14 +1,14 @@
-import Link from "next/link";
 import { FC } from "react";
 import styles from "./Header.module.css";
+import NavLink from "../navLink/NavLink";
 
 const Header: FC = () => {
   return (
     <header className={styles.header}>
       <h1 className={styles.title}>TENNIS STORE</h1>
       <nav className={styles.nav}>
-        <Link href="/">Главная</Link>
-        <Link href="/rackets">Ракетки</Link>
+        <NavLink href="/">Главная</NavLink>
+        <NavLink href="/rackets">Ракетки</NavLink>
       </nav>
     </header>
   );
