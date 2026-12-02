@@ -1,5 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import React, { FC } from "react";
+import styles from "./NavLink.module.css";
+import classNames from "classnames";
+import { usePathname } from "next/navigation";
 
 interface NavLinkProps {
   children: React.ReactNode;
@@ -16,7 +21,22 @@ const NavLink: FC<NavLinkProps> = ({
   borderRadius = "square",
   fontSize = "m",
 }) => {
-  return <Link href={href}>{children}</Link>;
+  const pathname = usePathname();
+
+  return (
+    <Link
+      href={href}
+      prefetch={prefetch}
+      className={classNames(
+        styles.link,
+        styles[`link--${href === pathname ? "active" : "disabled"}`],
+        styles[`link--border-radius-${borderRadius}`],
+        styles[`link--font-size-${fontSize}`],
+      )}
+    >
+      {children}
+    </Link>
+  );
 };
 
 export default NavLink;
