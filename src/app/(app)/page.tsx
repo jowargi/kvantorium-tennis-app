@@ -1,5 +1,7 @@
 import { FC } from "react";
 import styles from "./page.module.css";
+import RacketsCarousel from "@/components/racketsCarousel/RacketsCarousel";
+import { rackets } from "@/constants/mock";
 
 const HomePage: FC<PageProps<"/">> = () => {
   return (
@@ -13,6 +15,7 @@ const HomePage: FC<PageProps<"/">> = () => {
         Wilson, Head, мячи, струны и экипировка. Профессиональная натяжка струн,
         консультации экспертов и доставка по всей России
       </p>
+      <RacketsCarousel rackets={rackets} />
     </section>
   );
 };
